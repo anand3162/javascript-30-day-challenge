@@ -26,6 +26,4 @@ Run `node script.js` in the terminal, or open `index.html` and check the browser
 
 ## Files
 
-├── index.html   # Page shell
-├── style.css    # Basic page styles
 └── script.js    # Sales data and analysis functions
