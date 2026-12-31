@@ -1,3 +1,9 @@
+/*
+  Day 20: Safe Calculator
+  Practice: try/catch/finally, throw, custom errors (ValidationError),
+  and defensive functions that return null instead of crashing.
+*/
+
 class ValidationError extends Error {}
 
 function safeDivide(a,b) {

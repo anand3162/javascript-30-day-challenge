@@ -1,4 +1,12 @@
-// Day 22 Project: Random User Card Generator
+/*
+ * Day 22: Random User Card Generator
+ *
+ * Simulates fetching random user profiles with Promises. Each request
+ * resolves after 800 ms with a random name, age and city, or rejects
+ * about 20% of the time. Three requests run in parallel with
+ * Promise.all(); results render as cards, failures show an error, and
+ * the button is disabled while loading.
+ */
 
 const generateBtn = document.querySelector("#generate-btn");
 const cardContainer = document.querySelector("#card-container");

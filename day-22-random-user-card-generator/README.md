@@ -1,24 +1,23 @@
-# Day 21: Simulated Loading Sequence
+# Day 22: Random User Card Generator
 
-A small web page that simulates a three-step loading process (connecting, authenticating, loading the dashboard) when the user clicks **Start**. Each step updates a status message and a progress percentage, then waits a random amount of time before the next step begins.
+A small web page that simulates fetching random user profiles. Clicking **Generate User** loads three users at once and displays each one as a card. Roughly 20% of individual requests fail on purpose to simulate a network error, in which case a friendly error message is shown instead.
 
 ## How It Works
 
-- `connect(callback)` shows "Connecting..." at 0%, waits, then calls `callback`.
-- `authenticate(callback)` shows "Authenticating..." at 33%, waits, then calls `callback`.
-- `loadDashboard(callback)` shows "Loading Dashboard..." at 66%, waits, then calls `callback`.
-- Clicking **Start** chains the three functions so each one begins only after the previous one finishes, then shows "Ready!" at 100%.
-- Each step's delay is randomized between 500 ms and 2000 ms.
+- `generateRandomUser()` returns a Promise that, after an 800 ms delay, resolves with a random `{ name, age, city }` object, or rejects with an error about 20% of the time.
+- Clicking the button runs three `generateRandomUser()` calls in parallel with `Promise.all()`.
+- `.then()` renders one card per user, `.catch()` displays the error message if any request fails, and `.finally()` re-enables the button.
+- The button is disabled while loading to prevent overlapping requests.
 
 ## Concepts Practiced
 
-- Asynchronous JavaScript and the event loop
-- `setTimeout` for simulated delays
-- Callbacks and chaining async steps
-- Randomizing values with `Math.random()`
-- DOM updates with `textContent`
-- Click events with `addEventListener`
+- Creating Promises with `resolve` and `reject`
+- Consuming Promises with `.then()`, `.catch()`, and `.finally()`
+- Running tasks in parallel with `Promise.all()`
+- Simulated async delays with `setTimeout`
+- Random values with `Math.random()` and `Math.floor()`
+- Rendering HTML with template literals and `innerHTML`
 
 ## How to Run
 
-Open `index.html` with the Live Server extension and click **Start**.
+Open `index.html` with the Live Server extension and click **Generate User**.
